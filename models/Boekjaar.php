@@ -19,7 +19,7 @@ class Boekjaar {
         return $this->jaar;
     }
 
-    public function setJaar($nieuwJaar): void {
+    public function setJaar(int $nieuwJaar): void {
         $this->jaar = $nieuwJaar;
     }
 }

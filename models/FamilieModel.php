@@ -27,22 +27,10 @@ class FamilieModel
 
         $families = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $rij) {
-            if (isset($rij["id"])) {
-                $id = $rij["id"];
-            } else {
-                $id = null;
-            }
-            if (isset($rij["adres"])) {
-                $adres = $rij["adres"];
-            } else {
-                $adres = "";
-            }
-            if ($id > 0 && $adres != "") {
-                $families[$id] = new Familie(
-                    id: $id,
-                    adres: $adres
-                );
-            }
+            $families[(int) $rij["id"]] = new Familie(
+                id: (int) $rij["id"],
+                adres: (string) $rij["adres"]
+            );
         }
         return $families;
     }
