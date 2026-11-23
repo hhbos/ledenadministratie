@@ -27,7 +27,7 @@ class ContributieModel
         $stmt->execute();
     }
 
-    public function HaalAlleOp(): array
+    public function haalAlleOp(): array
     {
         $sql = "SELECT contributie.id,
         contributie.basisbedrag,
