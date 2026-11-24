@@ -39,10 +39,18 @@ class FamilielidModel
         soort_lid.id AS soort_lid_id,
         soort_lid.omschrijving,
         familie.id AS familie_id,
-        familie.adres
+        familie.adres,
+        boekjaar.id AS boekjaar_id,
+        boekjaar.jaar,
+        contributie.id AS contributie_id,
+        contributie.basisbedrag,
+        contributie.korting
         FROM familielid
         JOIN soort_lid ON familielid.soort_lid_id = soort_lid.id
-        JOIN familie ON familielid.familie_id = familie.id;";
+        JOIN familie ON familielid.familie_id = familie.id
+        JOIN contributie ON contributie.soort_lid_id = soort_lid.id
+        JOIN boekjaar ON contributie.boekjaar_id = boekjaar.id;";
+        
         $stmt = $this->verbinding->prepare($sql);
         $stmt->execute();
 
@@ -58,13 +66,29 @@ class FamilielidModel
                 adres: (string) $rij["adres"]
             );
 
-            $familieleden[(int) $rij["id"]] = new Familielid(
+            $boekjaar = new Boekjaar(
+                id: (int) $rij["boekjaar_id"],
+                jaar: (int) $rij["jaar"]
+            );
+
+            $contributie = new Contributie(
+                id: (int) $rij["contributie_id"],
+                basisbedrag: (float) $rij["basisbedrag"],
+                korting: (float) $rij["korting"],
+                boekjaar: $boekjaar,
+                soortLid: $soortLid
+            );
+
+            $sleutel = (int) $rij["id"] . "-" . (int) $rij["jaar"];
+
+            $familieleden[$sleutel] = new Familielid(
                 id: (int) $rij["id"],
                 voornaam: (string) $rij["voornaam"],
                 achternaam: (string) $rij["achternaam"],
                 geboortedatum: (string) $rij["geboortedatum"],
                 soortLid: $soortLid,
-                familie: $familie
+                familie: $familie,
+                contributie: $contributie
             );
         }
         return $familieleden;

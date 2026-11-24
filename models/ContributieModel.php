@@ -75,7 +75,7 @@ class ContributieModel
         $stmt = $this->verbinding->prepare($sql);
         $stmt->bindValue(":id", $contributie->getId(), PDO::PARAM_INT);
         $stmt->bindValue(":basisbedrag", $contributie->getBasisbedrag(), PDO::PARAM_STR);
-        $stmt->bindValue(":korting", $contributie->getId(), PDO::PARAM_STR);
+        $stmt->bindValue(":korting", $contributie->getKorting(), PDO::PARAM_STR);
         $stmt->bindValue(":jaar", $contributie->getBoekjaar()->getId(), PDO::PARAM_INT);
         $stmt->bindValue(":omschrijving", $contributie->getSoortLid()->getId(), PDO::PARAM_INT);
         $stmt->execute();

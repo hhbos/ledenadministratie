@@ -17,7 +17,7 @@ class BoekjaarModel {
         $stmt->execute();
     }
 
-    public function HaalAlleOp(): array {
+    public function haalAlleOp(): array {
         $sql = "SELECT * FROM boekjaar;";
         $stmt = $this->verbinding->prepare($sql);
         $stmt->execute();

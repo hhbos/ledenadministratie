@@ -5,55 +5,36 @@ declare(strict_types=1);
 class SecretarisController
 {
     private FamilieModel $familieModel;
+    private FamilielidModel $familielidModel;
     private ContributieModel $contributieModel;
+    private BoekjaarModel $boekjaarModel;
 
-    public function __construct(FamilieModel $familieModel, ContributieModel $contributieModel)
+    public function __construct(FamilieModel $familieModel, FamilielidModel $familielidModel, ContributieModel $contributieModel, BoekjaarModel $boekjaarModel)
     {
         $this->familieModel = $familieModel;
+        $this->familielidModel = $familielidModel;
         $this->contributieModel = $contributieModel;
+        $this->boekjaarModel = $boekjaarModel;
     }
 
-    public function toonFamilies(): void
+    public function toonDashboard(): void
     {
-        $familie_tabel = $this->familieModel->haalEenFamilieOp();
+        $contributies = $this->contributieModel->haalAlleOp();
+        $boekjaren = $this->boekjaarModel->haalAlleOp();
+        $geselecteerdJaar = $this->geselecteerdJaar();
+        $families = $this->familieModel->haalAlleOp();
+        $familieleden = $this->familielidModel->haalAlleOp();
 
-        $families = [];
-
-        foreach ($familie_tabel as $rij) {
-            $familie_id = $rij["familie_id"];
-
-            if (!isset($families[$familie_id])) {
-                $families[$familie_id] = [
-                    "familie_id" => $rij["familie_id"],
-                    "adres" => $rij["adres"],
-                    "leden" => []
-                ];
-            }
-
-            if ($rij["familielid_id"] != null) {
-                $families[$familie_id]["leden"][] = $rij;
-            }
-        }
-
-        $boekjaren = $this->contributieModel->haalAlleBoekjarenOp();
-
-        if (isset($_GET["boekjaar"])) {
-            $geselecteerd = $_GET["boekjaar"];
-        } else {
-            $geselecteerd = "";
-        }
-
-        require __DIR__ . "/../views/SecretarisDashboard.php";
+        require __DIR__ . "/../views/DashboardSecretaris.php";
     }
 
-    public function berekeningContributie(): void
+    private function geselecteerdJaar(): ?int
     {
-        $contributie_totaal = 0;
-        $basisbedrag = (float)$rij["basisbedrag"];
-        $korting = (float)$rij["korting"];
-        $contributie = $basisbedrag * (1 - $korting / 100);
-        $contributie_totaal += $contributie;
+        if (!isset($_GET["boekjaar"]) || $_GET["boekjaar"] === "") {
+            return null;
+        }
 
-        require __DIR__ . "/../views/SecretarisDashboard.php";
+        $gekozenJaar = (int) $_GET["boekjaar"];
+        return $gekozenJaar;
     }
 }

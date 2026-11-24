@@ -10,6 +10,7 @@ class Familielid
     private string $geboortedatum;
     private Familie $familie;
     private SoortLid $soortLid;
+    private Contributie $contributie;
 
     public function __construct(
         int $id,
@@ -17,7 +18,8 @@ class Familielid
         string $achternaam,
         string $geboortedatum,
         Familie $familie,
-        SoortLid $soortLid
+        SoortLid $soortLid,
+        Contributie $contributie
     ) {
         $this->id = $id;
         $this->voornaam = trim($voornaam);
@@ -25,6 +27,7 @@ class Familielid
         $this->geboortedatum = $geboortedatum;
         $this->familie = $familie;
         $this->soortLid = $soortLid;
+        $this->contributie = $contributie;
     }
 
     public function getId(): int
@@ -65,5 +68,10 @@ class Familielid
     public function getSoortLid(): SoortLid
     {
         return $this->soortLid;
+    }
+
+    public function getContributie(): Contributie
+    {
+        return $this->contributie;
     }
 }
