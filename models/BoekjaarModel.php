@@ -18,7 +18,7 @@ class BoekjaarModel {
     }
 
     public function haalAlleOp(): array {
-        $sql = "SELECT * FROM boekjaar;";
+        $sql = "SELECT * FROM boekjaar ORDER BY jaar DESC;";
         $stmt = $this->verbinding->prepare($sql);
         $stmt->execute();
 

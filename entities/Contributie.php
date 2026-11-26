@@ -51,4 +51,8 @@ class Contributie
     {
         return $this->soortLid;
     }
+
+    public function getNettoBedrag(): float {
+        return $this->basisbedrag * (1 - ($this->korting / 100));
+    }
 }

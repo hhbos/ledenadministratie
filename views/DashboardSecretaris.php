@@ -22,9 +22,9 @@
                 <select name="boekjaar" class="form-control" onchange="this.form.submit()">
                     <option value="">Kies je boekjaar...</option>
                     <?php foreach ($boekjaren as $boekjaar): ?>
-                        <option value="<?= (int) $boekjaar->getJaar() ?>"
-                            <?= $geselecteerdJaar === (int) $boekjaar->getJaar() ? "selected" : "" ?>>
-                            <?= htmlspecialchars((string) $boekjaar->getJaar(), ENT_QUOTES, "UTF-8") ?>
+                        <option value="<?= (int) $boekjaar->getJaar(); ?>"
+                            <?= $geselecteerdJaar === (int) $boekjaar->getJaar() ? "selected" : ""; ?>>
+                            <?= htmlspecialchars((string) $boekjaar->getJaar()); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -34,11 +34,11 @@
                 <?php foreach ($families as $familie): ?>
                     <div class="container-fluid m-5 mx-auto table-responsive table-card">
                         <div class="my-3">
-                            <h4><?= "Familie: " . htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8") ?></h4>
+                            <h4><?= "Familie: " . htmlspecialchars($familie->getAdres()) ?></h4>
                             <a href="verwijder_familie.php?familie_id=<?= (int) $familie->getId() ?>" class="btn-solid theme-danger hover-lift">Familie verwijderen</a>
                         </div>
                         <?php if (!empty($familieleden)): ?>
-                            <table class="table table-sm table-hover table-bordered">
+                            <table class="table table-sm my-5 table-hover table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Voornaam</th>
@@ -61,17 +61,17 @@
                                             }
                                             ?>
                                             <tr>
-                                                <td><?= htmlspecialchars($lid->getVoornaam(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars($lid->getAchternaam(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars($lid->getGeboortedatum(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars($lid->getSoortLid()->getOmschrijving(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars((string) $lid->getContributie()->getBasisbedrag(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars((string) $lid->getContributie()->getKorting(), ENT_QUOTES, "UTF-8") ?></td>
-                                                <td><?= htmlspecialchars((string) $lid->getContributie()->getBoekjaar()->getJaar(), ENT_QUOTES, "UTF-8") ?></td>
+                                                <td><?= htmlspecialchars($lid->getVoornaam(), ENT_QUOTES, "UTF-8"); ?></td>
+                                                <td><?= htmlspecialchars($lid->getAchternaam(), ENT_QUOTES, "UTF-8"); ?></td>
+                                                <td><?= htmlspecialchars($lid->getGeboortedatum(), ENT_QUOTES, "UTF-8"); ?></td>
+                                                <td><?= htmlspecialchars($lid->getSoortLid()->getOmschrijving(), ENT_QUOTES, "UTF-8"); ?></td>
+                                                <td><?= "&euro;" . number_format(htmlspecialchars($lid->getContributie()->getBasisbedrag()), 2, ",", "."); ?></td>
+                                                <td><?= number_format(htmlspecialchars($lid->getContributie()->getKorting()), 2, ",", ".") . "%"; ?></td>
+                                                <td><?= htmlspecialchars((string) $lid->getContributie()->getBoekjaar()->getJaar(), ENT_QUOTES, "UTF-8"); ?></td>
                                                 <td>
                                                     <div class="btn-group btn-group-xs">
-                                                        <a href="wijzig.php?id=<?= (int) $lid->getId() ?>" class="btn-solid theme-primary hover-lift">Wijzig</a>
-                                                        <a href="verwijder_familielid.php?id=<?= (int) $lid->getId() ?>" class="btn-solid theme-danger hover-lift">Verwijder</a>
+                                                        <a href="wijzig.php?id=<?= (int) $lid->getId(); ?>" class="btn-solid theme-primary hover-lift">Wijzig</a>
+                                                        <a href="verwijder_familielid.php?id=<?= (int) $lid->getId(); ?>" class="btn-solid theme-danger hover-lift">Verwijder</a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -79,13 +79,11 @@
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
-                        <?php else: ?>
-                            <p class="text-muted">Geen leden gevonden voor deze familie binnen het gekozen boekjaar.</p>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
-            <?php else: ?>
-                <p class="m-5 text-muted">Er zijn nog geen families gevonden.</p>
+                <?php else: ?>
+                    <?= "Geen families gevonden."; ?>
             <?php endif; ?>
         </div>
     </div>

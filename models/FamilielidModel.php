@@ -93,6 +93,7 @@ class FamilielidModel
         }
         return $familieleden;
     }
+    
     public function wijzig(Familielid $familielid): void
     {
         $sql = "UPDATE familielid SET

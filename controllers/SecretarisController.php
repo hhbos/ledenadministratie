@@ -24,6 +24,7 @@ class SecretarisController
         $geselecteerdJaar = $this->geselecteerdJaar();
         $families = $this->familieModel->haalAlleOp();
         $familieleden = $this->familielidModel->haalAlleOp();
+        $contributieFamilie = $this->contributieFamilie();
 
         require __DIR__ . "/../views/DashboardSecretaris.php";
     }
@@ -36,5 +37,32 @@ class SecretarisController
 
         $gekozenJaar = (int) $_GET["boekjaar"];
         return $gekozenJaar;
+    }
+
+    private function contributieFamilie(): array
+    {
+        $familieleden = $this->familielidModel->haalAlleOp();
+
+        $contributieFamilie = [];
+
+        foreach ($familieleden as $lid) {
+            $familie = $lid->getFamilie();
+            $contributie = $lid->getContributie();
+            $boekjaar = $contributie->getBoekjaar()->getJaar();
+            $familie_id = $lid->getFamilie()->getId();
+
+            if ($contributieFamilie[$familie_id][$boekjaar]) {
+                $contributieFamilie[$familie_id][$boekjaar] = [
+                    "id" => $familie_id,
+                    "adres" => $familie->getAdres(),
+                    "boekjaar" => $lid->getContributie()->getBoekjaar()->getJaar(),
+                    "aantal_leden" => 0,
+                    "totale_contributie" => 0.00
+                ];
+            }
+            $contributieFamilie[$familie_id][$boekjaar]["aantal_leden"]++;
+            $contributieFamilie[$familie_id][$boekjaar]["totale_contributie"]+= $contributie->getNettoBedrag();
+        }
+        return $contributieFamilie;
     }
 }
