@@ -16,6 +16,8 @@ require_once __DIR__ . "/../models/FamilielidModel.php";
 require_once __DIR__ . "/../models/SoortLidModel.php";
 
 require_once __DIR__ . "/../controllers/SecretarisController.php";
+require_once __DIR__ . "/../controllers/BoekjaarController.php";
+require_once __DIR__ . "/../controllers/FamilieController.php";
 
 $familieModel = new FamilieModel($verbinding);
 $familielidModel = new FamilielidModel($verbinding);
@@ -23,11 +25,34 @@ $boekjaarModel = new BoekjaarModel($verbinding);
 $contributieModel = new ContributieModel($verbinding);
 $soortLidModel = new SoortLidModel($verbinding);
 
+$boekjaarController = new BoekjaarController($boekjaarModel);
+$familieController = new FamilieController($familieModel);
+
 $secretarisController = new SecretarisController(
     $familieModel,
     $familielidModel,
     $contributieModel,
-    $boekjaarModel
+    $boekjaarModel,
+    $boekjaarController
 );
 
-$secretarisController->toonDashboard();
+if (isset($_POST["actie"]) && $_POST["actie"] !== "") {
+    $actie = (string) $_POST["actie"];
+} elseif (isset($_GET["actie"]) && $_GET["actie"] !== "") {
+    $actie = (string) $_GET["actie"];
+} else {
+    $actie = "secretarisDashboard";
+}
+
+switch ($actie) {
+    case "secretarisDashboard":
+    $secretarisController->toonDashboard();
+    break;
+    case "verwijderFamilie":
+    $familieController->verwijderFamilie();
+    break;
+    default:
+    http_response_code(400);
+    echo "Pagina niet gevonden";
+    break;
+}

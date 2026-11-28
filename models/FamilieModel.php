@@ -35,20 +35,20 @@ class FamilieModel
         return $families;
     }
 
-    public function wijzig(Familie $familie): void
+    public function wijzig(int $id, string $adres): void
     {
         $sql = "UPDATE familie SET adres = :adres WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $familie->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":adres", $familie->getAdres(), PDO::PARAM_STR);
+        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+        $stmt->bindValue(":adres", $adres, PDO::PARAM_STR);
         $stmt->execute();
     }
 
-    public function verwijder(Familie $familie): void
+    public function verwijder(int $id): void
     {
         $sql = "DELETE FROM familie WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $familie->getId(), PDO::PARAM_INT);
+        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
         $stmt->execute();
     }
 }
