@@ -14,10 +14,7 @@
     <div class="row">
         <div class="col-12 mx-auto">
             <h3 class="m-5">Ledenoverzicht</h3>
-            <div class="btn-group ms-5">
-                <a href="lid_toevoegen.php" type="button" class="btn-solid theme-primary hover-lift">Lid toevoegen</a>
-                <a href="familie_toevoegen.php" type="button" class="btn-solid theme-secondary hover-lift">Familie toevoegen</a>
-            </div>
+                <a href="index.php?actie=paginaFamilieToevoegen" type="button" class="btn-solid theme-secondary hover-lift ms-5">Familie toevoegen</a>
             <form method="get" class="m-5">
                 <select name="boekjaar" class="form-control" onchange="this.form.submit()">
                     <option value="">Kies je boekjaar...</option>
@@ -91,6 +88,7 @@
                             </table>
                         <?php else: ?>
                             <p class="text-muted">Geen leden voor deze familie gevonden...</p>
+                            <a href="lid_toevoegen.php" type="button" class="btn-solid theme-primary hover-lift">Lid toevoegen</a>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>

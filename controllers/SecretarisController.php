@@ -9,18 +9,21 @@ class SecretarisController
     private ContributieModel $contributieModel;
     private BoekjaarModel $boekjaarModel;
     private BoekjaarController $boekjaarController;
+    private FamilieController $familieController;
 
     public function __construct(FamilieModel $familieModel,
     FamilielidModel $familielidModel,
     ContributieModel $contributieModel,
     BoekjaarModel $boekjaarModel,
-    BoekjaarController $boekjaarController)
+    BoekjaarController $boekjaarController,
+    FamilieController $familieController)
     {
         $this->familieModel = $familieModel;
         $this->familielidModel = $familielidModel;
         $this->contributieModel = $contributieModel;
         $this->boekjaarModel = $boekjaarModel;
         $this->boekjaarController = $boekjaarController;
+        $this->familieController = $familieController;
     }
 
     public function toonDashboard(): void
@@ -33,6 +36,10 @@ class SecretarisController
         // $contributieFamilielid = $this->contributieFamilielid();
 
         require __DIR__ . "/../views/DashboardSecretaris.php";
+    }
+
+    public function paginaFamilieToevoegen(): void {
+        require __DIR__ . "/../views/FamilieToevoegen.php";
     }
 
 /*     private function contributieFamilielid(): array
@@ -62,8 +69,4 @@ class SecretarisController
         }
         return $contributieFamilielid;
     } */
-
-        private function verwijderFamilie() {
-
-        }
 }

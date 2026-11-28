@@ -34,7 +34,35 @@ class FamilieController
         }
     }
 
-    private function toonFout(int $statusCode, string $melding): void {
+    public function familieToevoegen(): void
+    {
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+            $this->toonFout(405, "Verkeerde verzoekmethode");
+            return;
+        }
+
+        if (isset($_POST["adres"])) {
+        $familie_adres = trim((string) $_POST["adres"]);
+        } else {
+            $familie_adres = "";
+        }
+
+        if ($familie_adres === "") {
+            $this->toonFout(400, "Adres is verplicht");
+            return;
+        }
+
+        try {
+            $this->familieModel->toevoegen($familie_adres);
+            header("Location: index.php?actie=secretarisDashboard");
+            exit;
+        } catch (PDOException) {
+            $this->toonFout(500, "Familie toevoegen niet gelukt.");
+        }
+    }
+
+    private function toonFout(int $statusCode, string $melding): void
+    {
         http_response_code($statusCode);
         echo htmlspecialchars($melding, ENT_QUOTES, "UTF-8");
         exit;

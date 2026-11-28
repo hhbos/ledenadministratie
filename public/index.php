@@ -33,7 +33,8 @@ $secretarisController = new SecretarisController(
     $familielidModel,
     $contributieModel,
     $boekjaarModel,
-    $boekjaarController
+    $boekjaarController,
+    $familieController
 );
 
 if (isset($_POST["actie"]) && $_POST["actie"] !== "") {
@@ -46,13 +47,19 @@ if (isset($_POST["actie"]) && $_POST["actie"] !== "") {
 
 switch ($actie) {
     case "secretarisDashboard":
-    $secretarisController->toonDashboard();
-    break;
+        $secretarisController->toonDashboard();
+        break;
+    case "paginaFamilieToevoegen":
+        $secretarisController->paginaFamilieToevoegen();
+        break;
+    case "familieToevoegen":
+        $familieController->familieToevoegen();
+        break;
     case "verwijderFamilie":
-    $familieController->verwijderFamilie();
-    break;
+        $familieController->verwijderFamilie();
+        break;
     default:
-    http_response_code(400);
-    echo "Pagina niet gevonden";
-    break;
+        http_response_code(400);
+        echo "Pagina niet gevonden";
+        break;
 }
