@@ -37,9 +37,41 @@ class SecretarisController
         $geselecteerdJaar = $this->boekjaarController->geselecteerdJaar();
         $families = $this->familieModel->haalAlleOp();
         $familieleden = $this->familielidModel->haalAlleOp();
-        // $contributieFamilielid = $this->contributieFamilielid();
+
+        $ledenPerFamilie = $this->groepeerLedenPerFamilie(
+            $families,
+            $familieleden,
+            $geselecteerdJaar
+        );
 
         require __DIR__ . "/../views/DashboardSecretaris.php";
+    }
+    
+    private function groepeerLedenPerFamilie(
+        array $families,
+        array $familieleden,
+        ?int $geselecteerdJaar
+    ): array {
+        $ledenPerFamilie = [];
+        foreach ($families as $familie) {
+            $ledenPerFamilie[$familie->getId()] = [];
+        }
+
+        foreach ($familieleden as $lid) {
+            if (
+                $geselecteerdJaar !== null &&
+                $lid->getContributie()->getBoekjaar()->getJaar() !== $geselecteerdJaar
+            ) {
+                continue;
+            }
+
+            $familieId = $lid->getFamilie()->getId();
+            if (isset($ledenPerFamilie[$familieId])) {
+                $ledenPerFamilie[$familieId][] = $lid;
+            }
+        }
+
+        return $ledenPerFamilie;
     }
 
     public function paginaFamilieToevoegen(): void
@@ -53,32 +85,4 @@ class SecretarisController
 
         require __DIR__ . "/../views/LidToevoegen.php";
     }
-
-    /*     private function contributieFamilielid(): array
-    {
-        $familieleden = $this->familielidModel->haalAlleOp();
-
-        $contributieFamilielid = [];
-
-        foreach ($familieleden as $lid) {
-            $familie = $lid->getFamilie();
-            $contributie = $lid->getContributie();
-            $boekjaar = $contributie->getBoekjaar()->getJaar();
-            $familie_id = $lid->getFamilie()->getId();
-
-            if (!isset($contributieFamilielid[$familie_id][$boekjaar])) {
-                $contributieFamilielid[$familie_id][$boekjaar] = [
-                    "id" => $familie_id,
-                    "adres" => $familie->getAdres(),
-                    "boekjaar" => $lid->getContributie()->getBoekjaar()->getJaar(),
-                    "aantal_leden" => 0,
-                    "totale_contributie" => 0.00,
-                    "totale_contributie_familie" => 0.00
-                ];
-            }
-            $contributieFamilielid[$familie_id][$boekjaar]["aantal_leden"]++;
-            $contributieFamilielid[$familie_id][$boekjaar]["totale_contributie"] += $contributie->getNettoBedrag();
-        }
-        return $contributieFamilielid;
-    } */
 }
