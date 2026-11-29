@@ -18,39 +18,25 @@ class FamilielidModel
         int $soortLid,
         int $familie
     ): void {
-        $sql = "INSERT INTO familielid
-        (voornaam, achternaam, geboortedatum, soort_lid_id, familie_id)
+        $sql = "INSERT INTO familielid (voornaam, achternaam, geboortedatum, soort_lid_id, familie_id)
         VALUES (:voornaam, :achternaam, :geboortedatum, :soort_lid_id, :familie_id);";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindParam(":voornaam", $voornaam, PDO::PARAM_STR);
-        $stmt->bindParam(":achternaam", $achternaam, PDO::PARAM_STR);
-        $stmt->bindParam(":geboortedatum", $geboortedatum, PDO::PARAM_STR);
-        $stmt->bindParam(":soort_lid_id", $soortLid, PDO::PARAM_INT);
-        $stmt->bindParam(":familie_id", $familie, PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":voornaam" => $voornaam, ":achternaam" => $achternaam, ":geboortedatum" => $geboortedatum, ":soort_lid_id" => $soortLid, ":familie_id" => $familie]);
     }
 
     public function haalAlleOp(): array
     {
-        $sql = "SELECT familielid.id,
-        familielid.voornaam,
-        familielid.achternaam,
-        familielid.geboortedatum,
-        soort_lid.id AS soort_lid_id,
-        soort_lid.omschrijving,
-        familie.id AS familie_id,
-        familie.adres,
-        boekjaar.id AS boekjaar_id,
-        boekjaar.jaar,
-        contributie.id AS contributie_id,
-        contributie.basisbedrag,
-        contributie.korting
+        $sql = "SELECT familielid.id, familielid.voornaam, familielid.achternaam, familielid.geboortedatum,
+        soort_lid.id AS soort_lid_id, soort_lid.omschrijving,
+        familie.id AS familie_id, familie.adres,
+        boekjaar.id AS boekjaar_id, boekjaar.jaar,
+        contributie.id AS contributie_id, contributie.basisbedrag, contributie.korting
         FROM familielid
         JOIN soort_lid ON familielid.soort_lid_id = soort_lid.id
         JOIN familie ON familielid.familie_id = familie.id
         JOIN contributie ON contributie.soort_lid_id = soort_lid.id
         JOIN boekjaar ON contributie.boekjaar_id = boekjaar.id;";
-        
+
         $stmt = $this->verbinding->prepare($sql);
         $stmt->execute();
 
@@ -93,16 +79,12 @@ class FamilielidModel
         }
         return $familieleden;
     }
-    
+
     public function wijzig(Familielid $familielid): void
     {
-        $sql = "UPDATE familielid SET
-            voornaam = :voornaam,
-            achternaam = :achternaam,
-            geboortedatum = :geboortedatum,
-            soort_lid_id = :soort_lid_id,
-            familie_id = :familie_id
-            WHERE id = :id;";
+        $sql = "UPDATE familielid SET voornaam = :voornaam, achternaam = :achternaam,
+            geboortedatum = :geboortedatum, soort_lid_id = :soort_lid_id,
+            familie_id = :familie_id WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
         $stmt->bindValue(":id", $familielid->getId(), PDO::PARAM_INT);
         $stmt->bindValue(":voornaam", $familielid->getVoornaam(), PDO::PARAM_STR);

@@ -18,6 +18,7 @@ require_once __DIR__ . "/../models/SoortLidModel.php";
 require_once __DIR__ . "/../controllers/SecretarisController.php";
 require_once __DIR__ . "/../controllers/BoekjaarController.php";
 require_once __DIR__ . "/../controllers/FamilieController.php";
+require_once __DIR__ . "/../controllers/FamilielidController.php";
 
 $familieModel = new FamilieModel($verbinding);
 $familielidModel = new FamilielidModel($verbinding);
@@ -27,6 +28,7 @@ $soortLidModel = new SoortLidModel($verbinding);
 
 $boekjaarController = new BoekjaarController($boekjaarModel);
 $familieController = new FamilieController($familieModel);
+$familielidController = new FamilielidController($familielidModel);
 
 $secretarisController = new SecretarisController(
     $familieModel,
@@ -34,7 +36,8 @@ $secretarisController = new SecretarisController(
     $contributieModel,
     $boekjaarModel,
     $boekjaarController,
-    $familieController
+    $familieController,
+    $familielidController
 );
 
 if (isset($_POST["actie"]) && $_POST["actie"] !== "") {
@@ -52,8 +55,14 @@ switch ($actie) {
     case "paginaFamilieToevoegen":
         $secretarisController->paginaFamilieToevoegen();
         break;
+    case "paginaLidToevoegen":
+        $secretarisController->paginaLidToevoegen();
+        break;
     case "familieToevoegen":
         $familieController->familieToevoegen();
+        break;
+    case "lidToevoegen":
+        $familielidController->lidToevoegen();
         break;
     case "verwijderFamilie":
         $familieController->verwijderFamilie();

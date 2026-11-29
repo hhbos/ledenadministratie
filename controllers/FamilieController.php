@@ -42,18 +42,19 @@ class FamilieController
         }
 
         if (isset($_POST["adres"])) {
-        $familie_adres = trim((string) $_POST["adres"]);
+        $familieAdres = trim((string) $_POST["adres"]);
         } else {
-            $familie_adres = "";
+            $familieAdres = "";
         }
 
-        if ($familie_adres === "") {
+        if ($familieAdres === "") {
             $this->toonFout(400, "Adres is verplicht");
             return;
         }
 
         try {
-            $this->familieModel->toevoegen($familie_adres);
+            $familie = new Familie(0, $familieAdres);
+            $this->familieModel->toevoegen($familie);
             header("Location: index.php?actie=secretarisDashboard");
             exit;
         } catch (PDOException) {

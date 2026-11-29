@@ -11,12 +11,11 @@ class FamilieModel
         $this->verbinding = $verbinding;
     }
 
-    public function toevoegen(string $adres): void
+    public function toevoegen(Familie $familie): void
     {
         $sql = "INSERT INTO familie (adres) values (:adres);";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindParam(":adres", $adres, PDO::PARAM_STR);
-        $stmt->execute();
+        $stmt->execute([":adres" => $familie->getAdres()]);
     }
 
     public function haalAlleOp(): array

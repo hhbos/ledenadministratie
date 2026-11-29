@@ -13,9 +13,9 @@
 <body>
     <div class="row">
         <div class="col-12 mx-auto">
-            <h3 class="m-5">Ledenoverzicht</h3>
-                <a href="index.php?actie=paginaFamilieToevoegen" type="button" class="btn-solid theme-secondary hover-lift ms-5">Familie toevoegen</a>
-            <form method="get" class="m-5">
+            <h3 class="ms-3 my-3">Ledenoverzicht</h3>
+            <a href="index.php?actie=paginaFamilieToevoegen" type="button" class="btn-solid theme-secondary hover-lift ms-3">Familie toevoegen</a>
+            <form method="get" class="ms-3 my-3">
                 <select name="boekjaar" class="form-control" onchange="this.form.submit()">
                     <option value="">Kies je boekjaar...</option>
                     <?php foreach ($boekjaren as $boekjaar): ?>
@@ -29,14 +29,15 @@
             <?php if (!empty($families)): ?>
                 <?php foreach ($families as $familie): ?>
                     <div class="container-fluid m-5 mx-auto table-responsive table-card">
-                        <div class="my-3">
-                            <h4><?= "Familie: " . htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8") ?></h4>
+                        <h4 class="my-3"><?= "Familie: " . htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8") ?></h4>
+                        <div class="d-flex gap-1 my-3">
+                            <a href="index.php?actie=paginaLidToevoegen" type="button" class="btn-solid theme-primary hover-lift">Lid toevoegen</a>
                             <form method="post" action="index.php?actie=verwijderFamilie">
-                            <input type="hidden" name="familie_id" value="<?= (int) $familie->getId(); ?>">
-                            <button type="submit" class="btn-solid theme-danger hover-lift">Familie verwijderen</button>
+                                <input type="hidden" name="familie_id" value="<?= (int) $familie->getId(); ?>">
+                                <button type="submit" class="btn-solid theme-danger hover-lift">Familie verwijderen</button>
                             </form>
                         </div>
-                        <?php if (!empty($familieleden)): ?>
+                        <?php if (!empty($familie)): ?>
                             <table class="table table-sm my-5 table-hover table-bordered">
                                 <thead>
                                     <tr>
@@ -88,7 +89,6 @@
                             </table>
                         <?php else: ?>
                             <p class="text-muted">Geen leden voor deze familie gevonden...</p>
-                            <a href="lid_toevoegen.php" type="button" class="btn-solid theme-primary hover-lift">Lid toevoegen</a>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>

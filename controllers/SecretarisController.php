@@ -10,20 +10,24 @@ class SecretarisController
     private BoekjaarModel $boekjaarModel;
     private BoekjaarController $boekjaarController;
     private FamilieController $familieController;
+    private FamilielidController $familielidController;
 
-    public function __construct(FamilieModel $familieModel,
-    FamilielidModel $familielidModel,
-    ContributieModel $contributieModel,
-    BoekjaarModel $boekjaarModel,
-    BoekjaarController $boekjaarController,
-    FamilieController $familieController)
-    {
+    public function __construct(
+        FamilieModel $familieModel,
+        FamilielidModel $familielidModel,
+        ContributieModel $contributieModel,
+        BoekjaarModel $boekjaarModel,
+        BoekjaarController $boekjaarController,
+        FamilieController $familieController,
+        FamilielidController $familielidController
+    ) {
         $this->familieModel = $familieModel;
         $this->familielidModel = $familielidModel;
         $this->contributieModel = $contributieModel;
         $this->boekjaarModel = $boekjaarModel;
         $this->boekjaarController = $boekjaarController;
         $this->familieController = $familieController;
+        $this->familielidController = $familielidController;
     }
 
     public function toonDashboard(): void
@@ -38,11 +42,19 @@ class SecretarisController
         require __DIR__ . "/../views/DashboardSecretaris.php";
     }
 
-    public function paginaFamilieToevoegen(): void {
+    public function paginaFamilieToevoegen(): void
+    {
         require __DIR__ . "/../views/FamilieToevoegen.php";
     }
 
-/*     private function contributieFamilielid(): array
+    public function paginaLidToevoegen(): void
+    {
+        $families = $this->familieModel->haalAlleOp();
+
+        require __DIR__ . "/../views/LidToevoegen.php";
+    }
+
+    /*     private function contributieFamilielid(): array
     {
         $familieleden = $this->familielidModel->haalAlleOp();
 
