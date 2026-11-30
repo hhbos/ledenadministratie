@@ -11,11 +11,11 @@ class FamilieModel
         $this->verbinding = $verbinding;
     }
 
-    public function toevoegen(Familie $familie): void
+    public function toevoegen(string $adres): void
     {
         $sql = "INSERT INTO familie (adres) values (:adres);";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->execute([":adres" => $familie->getAdres()]);
+        $stmt->execute([":adres" => $adres]);
     }
 
     public function haalAlleOp(): array
@@ -47,7 +47,6 @@ class FamilieModel
     {
         $sql = "DELETE FROM familie WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id]);
     }
 }

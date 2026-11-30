@@ -31,18 +31,15 @@ class SoortLidModel {
         return $soortLeden;
     }
 
-    public function wijzig(SoortLid $soortLid): void {
+    public function wijzig(int $id, string $omschrijving): void {
         $sql = "UPDATE soort_lid SET omschrijving = :omschrijving WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $soortLid->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":omschrijving", $soortLid->getOmschrijving(), PDO::PARAM_STR);
-        $stmt->execute();
+        $stmt->execute([":id" => $id, ":omschrijving" => $omschrijving]);
     }
 
-    public function verwijder(SoortLid $soortLid): void {
+    public function verwijder(int $id): void {
         $sql = "DELETE FROM soort_lid WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $soortLid->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id]);
     }
 }

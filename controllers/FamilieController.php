@@ -18,7 +18,7 @@ class FamilieController
             return;
         }
 
-        $familieId = filter_input(INPUT_POST, "familie_id", FILTER_VALIDATE_INT, ["options" => ["min_range => 1"]]);
+        $familieId = filter_input(INPUT_POST, "familie_id", FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 
         if (!$familieId) {
             $this->toonFout(400, "familie is niet gevonden.");
@@ -53,8 +53,7 @@ class FamilieController
         }
 
         try {
-            $familie = new Familie(0, $familieAdres);
-            $this->familieModel->toevoegen($familie);
+            $this->familieModel->toevoegen($familieAdres);
             header("Location: index.php?actie=secretarisDashboard");
             exit;
         } catch (PDOException) {

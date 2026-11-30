@@ -24,6 +24,16 @@ class FamilielidModel
         $stmt->execute([":voornaam" => $voornaam, ":achternaam" => $achternaam, ":geboortedatum" => $geboortedatum, ":soort_lid_id" => $soortLid, ":familie_id" => $familie]);
     }
 
+    public function haalLidOp(int $id): ?Familielid
+    {
+        foreach ($this->haalAlleOp() as $lid) {
+            if ($lid->getId() === $id) {
+                return $lid;
+            }
+        }
+        return null;
+    }
+
     public function haalAlleOp(): array
     {
         $sql = "SELECT familielid.id, familielid.voornaam, familielid.achternaam, familielid.geboortedatum,
@@ -80,26 +90,18 @@ class FamilielidModel
         return $familieleden;
     }
 
-    public function wijzig(Familielid $familielid): void
+    public function wijzig(int $id, string $voornaam, string $achternaam, string $geboortedatum, int $soortLid, int $familieId): void
     {
         $sql = "UPDATE familielid SET voornaam = :voornaam, achternaam = :achternaam,
-            geboortedatum = :geboortedatum, soort_lid_id = :soort_lid_id,
-            familie_id = :familie_id WHERE id = :id;";
+            geboortedatum = :geboortedatum, soort_lid_id = :soort_lid_id, familie_id = :familie_id WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $familielid->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":voornaam", $familielid->getVoornaam(), PDO::PARAM_STR);
-        $stmt->bindValue(":achternaam", $familielid->getAchternaam(), PDO::PARAM_STR);
-        $stmt->bindValue(":geboortedatum", $familielid->getGeboortedatum(), PDO::PARAM_STR);
-        $stmt->bindValue(":soort_lid_id", $familielid->getSoortLid()->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":familie_id", $familielid->getFamilie()->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id, ":voornaam" => $voornaam, ":achternaam" => $achternaam, ":geboortedatum" => $geboortedatum, ":soort_lid_id" => $soortLid, ":familie_id" => $familieId]);
     }
 
-    public function verwijder(Familielid $familielid): void
+    public function verwijder(int $id): void
     {
         $sql = "DELETE FROM familielid WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $familielid->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id]);
     }
 }

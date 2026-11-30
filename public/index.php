@@ -58,6 +58,15 @@ switch ($actie) {
     case "paginaLidToevoegen":
         $secretarisController->paginaLidToevoegen();
         break;
+    case "paginaLidWijzigen":
+        $secretarisController->paginaLidWijzigen();
+        break;
+    case "lidWijzigen":
+        $familielidController->lidWijzigen();
+        break;
+    case "verwijderLid":
+        $familielidController->verwijderLid();
+        break;
     case "familieToevoegen":
         $familieController->familieToevoegen();
         break;

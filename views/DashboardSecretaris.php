@@ -18,7 +18,7 @@
             <form method="get" class="ms-3 my-3">
                 <input type="hidden" name="actie" value="secretarisDashboard">
                 <select name="boekjaar" class="form-control" onchange="this.form.submit()">
-                    <option value="">Kies je boekjaar...</option>
+                    <option value="">Kies boekjaar...</option>
                     <?php foreach ($boekjaren as $boekjaar): ?>
                         <option value="<?= $boekjaar->getJaar(); ?>"
                             <?= $geselecteerdJaar === $boekjaar->getJaar() ? "selected" : ""; ?>>
@@ -27,7 +27,6 @@
                     <?php endforeach; ?>
                 </select>
             </form>
-
             <?php if (!empty($families)): ?>
                 <?php foreach ($families as $familie): ?>
                     <?php $ledenVanFamilie = $ledenPerFamilie[$familie->getId()] ?? []; ?>
@@ -40,7 +39,6 @@
                                 <button type="submit" class="btn-solid theme-danger hover-lift">Familie verwijderen</button>
                             </form>
                         </div>
-
                         <?php if (!empty($ledenVanFamilie)): ?>
                             <table class="table table-sm my-5 table-hover table-bordered">
                                 <thead>
@@ -59,8 +57,7 @@
                                 <tbody>
                                     <?php $totale_contributie = 0.0; ?>
                                     <?php foreach ($ledenVanFamilie as $lid): ?>
-                                        <?php
-                                        $netto_bedrag = $lid->getContributie()->getNettoBedrag();
+                                        <?php $netto_bedrag = $lid->getContributie()->getNettoBedrag();
                                         $totale_contributie += $netto_bedrag;
                                         ?>
                                         <tr>
@@ -73,9 +70,15 @@
                                             <td><?= "&euro;" . number_format($netto_bedrag, 2, ",", "."); ?></td>
                                             <td><?= $lid->getContributie()->getBoekjaar()->getJaar(); ?></td>
                                             <td>
-                                                <div class="btn-group btn-group-xs">
-                                                    <a href="wijzig.php?id=<?= $lid->getId(); ?>" class="btn-solid theme-primary hover-lift">Wijzig</a>
-                                                    <a href="verwijder_familielid.php?id=<?= $lid->getId(); ?>" class="btn-solid theme-danger hover-lift">Verwijder</a>
+                                                <div class="d-flex gap-1">
+                                                <form method="post" action="index.php?actie=paginaLidWijzigen">
+                                                    <input type="hidden" name="lidIdWijzigen" value="<?= (int) $lid->getId(); ?>">
+                                                    <button type="submit" class="btn-solid btn-xs theme-primary hover-lift">Wijzig</button>
+                                                </form>
+                                                <form method="post" action="index.php?actie=verwijderLid">
+                                                    <input type="hidden" name="lidIdVerwijderen" value="<?= (int) $lid->getId(); ?>">
+                                                    <button type="submit" class="btn-solid btn-xs theme-danger hover-lift">Verwijder</button>
+                                                </form>
                                                 </div>
                                             </td>
                                         </tr>

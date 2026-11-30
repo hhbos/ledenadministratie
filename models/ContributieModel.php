@@ -65,7 +65,7 @@ class ContributieModel
         return $contributies;
     }
 
-    public function wijzig(Contributie $contributie): void {
+    public function wijzig(int $id, float $basisbedrag, float $korting, int $boekjaar, int $soortLid): void {
         $sql = "UPDATE contributie
         SET basisbedrag = :basisbedrag,
         korting = :korting,
@@ -73,18 +73,12 @@ class ContributieModel
         soort_lid_id = :omschrijving
         WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $contributie->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":basisbedrag", $contributie->getBasisbedrag(), PDO::PARAM_STR);
-        $stmt->bindValue(":korting", $contributie->getKorting(), PDO::PARAM_STR);
-        $stmt->bindValue(":jaar", $contributie->getBoekjaar()->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":omschrijving", $contributie->getSoortLid()->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id, ":basisbedrag" => $basisbedrag, ":korting" => $korting, ":jaar" => $boekjaar, ":omschrijving" => $soortLid]);
     }
 
-    public function verwijder(Contributie $contributie): void {
+    public function verwijder(int $id): void {
         $sql = "DELETE FROM contributie WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $contributie->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id]);
     }
 }

@@ -32,18 +32,15 @@ class BoekjaarModel {
         return $boekjaren;
     }
 
-    public function wijzig(Boekjaar $boekjaar): void {
+    public function wijzig(int $id, int $jaar): void {
         $sql = "UPDATE boekjaar SET jaar = :jaar WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $boekjaar->getId(), PDO::PARAM_INT);
-        $stmt->bindValue(":jaar", $boekjaar->getJaar(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id, ":jaar" => $jaar]);
     }
 
-    public function verwijder(Boekjaar $boekjaar): void {
+    public function verwijder(int $id): void {
         $sql = "DELETE FROM boekjaar WHERE id = :id;";
         $stmt = $this->verbinding->prepare($sql);
-        $stmt->bindValue(":id", $boekjaar->getId(), PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->execute([":id" => $id]);
     }
 }

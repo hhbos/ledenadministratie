@@ -46,7 +46,7 @@ class SecretarisController
 
         require __DIR__ . "/../views/DashboardSecretaris.php";
     }
-    
+
     private function groepeerLedenPerFamilie(
         array $families,
         array $familieleden,
@@ -84,5 +84,38 @@ class SecretarisController
         $families = $this->familieModel->haalAlleOp();
 
         require __DIR__ . "/../views/LidToevoegen.php";
+    }
+
+    public function paginaLidWijzigen(): void
+    {
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+            $this->toonFout(405, "Verkeerde verzoekmethode.");
+            return;
+        }
+
+        $lidId = filter_input(INPUT_POST, "lidIdWijzigen", FILTER_VALIDATE_INT, [
+            "options" => ["min_range" => 1]
+        ]);
+
+        if ($lidId === false || $lidId === null) {
+            $this->toonFout(400, "Ongeldig lid-ID.");
+            return;
+        }
+
+        $lid = $this->familielidModel->haalLidOp($lidId);
+        if ($lid === null) {
+            $this->toonFout(404, "Familielid niet gevonden.");
+            return;
+        }
+        $families = $this->familieModel->haalAlleOp();
+
+        require __DIR__ . "/../views/LidWijzigen.php";
+    }
+
+    private function toonFout(int $statusCode, string $melding): void
+    {
+        http_response_code($statusCode);
+        echo htmlspecialchars($melding, ENT_QUOTES, "UTF-8");
+        exit;
     }
 }
