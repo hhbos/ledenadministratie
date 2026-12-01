@@ -35,9 +35,7 @@ $secretarisController = new SecretarisController(
     $familielidModel,
     $contributieModel,
     $boekjaarModel,
-    $boekjaarController,
-    $familieController,
-    $familielidController
+    $boekjaarController
 );
 
 if (isset($_POST["actie"]) && $_POST["actie"] !== "") {
@@ -55,11 +53,17 @@ switch ($actie) {
     case "paginaFamilieToevoegen":
         $secretarisController->paginaFamilieToevoegen();
         break;
+    case "paginaFamilieWijzigen":
+        $secretarisController->paginaFamilieWijzigen();
+        break;
     case "paginaLidToevoegen":
         $secretarisController->paginaLidToevoegen();
         break;
     case "paginaLidWijzigen":
         $secretarisController->paginaLidWijzigen();
+        break;
+    case "familieWijzigen":
+        $familieController->familieWijzigen();
         break;
     case "lidWijzigen":
         $familielidController->lidWijzigen();

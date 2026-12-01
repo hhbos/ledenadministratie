@@ -18,6 +18,15 @@ class FamilieModel
         $stmt->execute([":adres" => $adres]);
     }
 
+    public function haalFamilieOp(int $id): ?Familie {
+        foreach ($this->haalAlleOp() as $familie) {
+            if ($familie->getId() === $id) {
+                return $familie;
+            }
+        }
+        return null;
+    }
+
     public function haalAlleOp(): array
     {
         $sql = "SELECT * FROM familie;";

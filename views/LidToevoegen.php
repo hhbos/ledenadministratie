@@ -37,7 +37,7 @@
                         <input type="text" name="geboortedatum" class="form-control" id="floatingInputValue" value="" required>
                     </div>
                     <div class="btn-group btn-group mt-5">
-                        <button type="submit" class="btn-solid theme-primary hover-lift">Toevoegen</button><a href="dashboard.php" type="button" class="btn-solid theme-danger hover-lift">Annuleer</a>
+                        <button type="submit" class="btn-solid theme-primary hover-lift">Toevoegen</button><a href="index.php?actie=secretarisDashboard" type="button" class="btn-solid theme-danger hover-lift">Annuleer</a>
                     </div>
             </form>
         </div>

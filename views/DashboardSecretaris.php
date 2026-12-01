@@ -33,9 +33,15 @@
                     <div class="container-fluid m-5 mx-auto table-responsive table-card">
                         <h4 class="my-3"><?= "Familie: " . htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8"); ?></h4>
                         <div class="d-flex gap-1 my-3">
-                            <a href="index.php?actie=paginaLidToevoegen" type="button" class="btn-solid theme-primary hover-lift">Lid toevoegen</a>
+                            <a href="index.php?actie=paginaLidToevoegen" type="button" class="btn-solid theme-secondary hover-lift">Lid toevoegen</a>
+
+                            <form method="post" action="index.php?actie=paginaFamilieWijzigen">
+                                <input type="hidden" name="familieIdWijzigen" value="<?= (int) $familie->getId(); ?>">
+                                <button type="submit" class="btn-solid theme-primary hover-lift">Familie wijzigen</button>
+                            </form>
+
                             <form method="post" action="index.php?actie=verwijderFamilie">
-                                <input type="hidden" name="familie_id" value="<?= (int) $familie->getId(); ?>">
+                                <input type="hidden" name="familieId" value="<?= (int) $familie->getId(); ?>">
                                 <button type="submit" class="btn-solid theme-danger hover-lift">Familie verwijderen</button>
                             </form>
                         </div>
@@ -71,14 +77,14 @@
                                             <td><?= $lid->getContributie()->getBoekjaar()->getJaar(); ?></td>
                                             <td>
                                                 <div class="d-flex gap-1">
-                                                <form method="post" action="index.php?actie=paginaLidWijzigen">
-                                                    <input type="hidden" name="lidIdWijzigen" value="<?= (int) $lid->getId(); ?>">
-                                                    <button type="submit" class="btn-solid btn-xs theme-primary hover-lift">Wijzig</button>
-                                                </form>
-                                                <form method="post" action="index.php?actie=verwijderLid">
-                                                    <input type="hidden" name="lidIdVerwijderen" value="<?= (int) $lid->getId(); ?>">
-                                                    <button type="submit" class="btn-solid btn-xs theme-danger hover-lift">Verwijder</button>
-                                                </form>
+                                                    <form method="post" action="index.php?actie=paginaLidWijzigen">
+                                                        <input type="hidden" name="lidIdWijzigen" value="<?= (int) $lid->getId(); ?>">
+                                                        <button type="submit" class="btn-solid btn-xs theme-primary hover-lift">Wijzig</button>
+                                                    </form>
+                                                    <form method="post" action="index.php?actie=verwijderLid">
+                                                        <input type="hidden" name="lidIdVerwijderen" value="<?= (int) $lid->getId(); ?>">
+                                                        <button type="submit" class="btn-solid btn-xs theme-danger hover-lift">Verwijder</button>
+                                                    </form>
                                                 </div>
                                             </td>
                                         </tr>

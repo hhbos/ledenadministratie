@@ -9,8 +9,6 @@ class SecretarisController
     private ContributieModel $contributieModel;
     private BoekjaarModel $boekjaarModel;
     private BoekjaarController $boekjaarController;
-    private FamilieController $familieController;
-    private FamilielidController $familielidController;
 
     public function __construct(
         FamilieModel $familieModel,
@@ -18,16 +16,12 @@ class SecretarisController
         ContributieModel $contributieModel,
         BoekjaarModel $boekjaarModel,
         BoekjaarController $boekjaarController,
-        FamilieController $familieController,
-        FamilielidController $familielidController
     ) {
         $this->familieModel = $familieModel;
         $this->familielidModel = $familielidModel;
         $this->contributieModel = $contributieModel;
         $this->boekjaarModel = $boekjaarModel;
         $this->boekjaarController = $boekjaarController;
-        $this->familieController = $familieController;
-        $this->familielidController = $familielidController;
     }
 
     public function toonDashboard(): void
@@ -77,6 +71,30 @@ class SecretarisController
     public function paginaFamilieToevoegen(): void
     {
         require __DIR__ . "/../views/FamilieToevoegen.php";
+    }
+
+    public function paginaFamilieWijzigen(): void
+    {
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+            $this->toonFout(405, "Verkeerde verzoekmethode.");
+            return;
+        }
+
+        $familieId = filter_input(INPUT_POST, "familieIdWijzigen", FILTER_VALIDATE_INT, [
+            "options" => ["min_range" => 1]
+        ]);
+
+        if ($familieId === false || $familieId === null) {
+            $this->toonFout(400, "Ongeldig lid-ID.");
+            return;
+        }
+
+        $familie = $this->familieModel->haalFamilieOp($familieId);
+        if ($familie === null) {
+            $this->toonFout(404, "Familielid niet gevonden.");
+            return;
+        }
+        require __DIR__ . "/../views/FamilieWijzigen.php";
     }
 
     public function paginaLidToevoegen(): void
