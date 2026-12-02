@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-
+    <title>Dashboard secretaris</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 </head>
@@ -30,16 +29,14 @@
             <?php if (!empty($families)): ?>
                 <?php foreach ($families as $familie): ?>
                     <?php $ledenVanFamilie = $ledenPerFamilie[$familie->getId()] ?? []; ?>
-                    <div class="container-fluid m-5 mx-auto table-responsive table-card">
+                    <div class="container-fluid m-3 mx-auto table-responsive table-card">
                         <h4 class="my-3"><?= "Familie: " . htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8"); ?></h4>
                         <div class="d-flex gap-1 my-3">
                             <a href="index.php?actie=paginaLidToevoegen" type="button" class="btn-solid theme-secondary hover-lift">Lid toevoegen</a>
-
                             <form method="post" action="index.php?actie=paginaFamilieWijzigen">
                                 <input type="hidden" name="familieIdWijzigen" value="<?= (int) $familie->getId(); ?>">
                                 <button type="submit" class="btn-solid theme-primary hover-lift">Familie wijzigen</button>
                             </form>
-
                             <form method="post" action="index.php?actie=verwijderFamilie">
                                 <input type="hidden" name="familieId" value="<?= (int) $familie->getId(); ?>">
                                 <button type="submit" class="btn-solid theme-danger hover-lift">Familie verwijderen</button>

@@ -32,30 +32,19 @@ class SecretarisController
         $families = $this->familieModel->haalAlleOp();
         $familieleden = $this->familielidModel->haalAlleOp();
 
-        $ledenPerFamilie = $this->groepeerLedenPerFamilie(
-            $families,
-            $familieleden,
-            $geselecteerdJaar
-        );
+        $ledenPerFamilie = $this->groepeerLedenPerFamilie($families, $familieleden, $geselecteerdJaar);
 
         require __DIR__ . "/../views/DashboardSecretaris.php";
     }
 
-    private function groepeerLedenPerFamilie(
-        array $families,
-        array $familieleden,
-        ?int $geselecteerdJaar
-    ): array {
+    private function groepeerLedenPerFamilie(array $families, array $familieleden, ?int $geselecteerdJaar): array {
         $ledenPerFamilie = [];
         foreach ($families as $familie) {
             $ledenPerFamilie[$familie->getId()] = [];
         }
 
         foreach ($familieleden as $lid) {
-            if (
-                $geselecteerdJaar !== null &&
-                $lid->getContributie()->getBoekjaar()->getJaar() !== $geselecteerdJaar
-            ) {
+            if ($geselecteerdJaar !== null && $lid->getContributie()->getBoekjaar()->getJaar() !== $geselecteerdJaar) {
                 continue;
             }
 

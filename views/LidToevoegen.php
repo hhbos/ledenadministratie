@@ -28,7 +28,7 @@
                         <label for="sizesSelectDefault">Familie</label>
                         <select name="familie_id" class="form-control" id="sizesSelectDefault">
                             <?php foreach ($families as $familie): ?>
-                                <option value="<?php echo $familie->getId(); ?>"><?php echo htmlspecialchars($familie->getAdres())?></option>
+                                <option value="<?php echo $familie->getId(); ?>"><?php echo htmlspecialchars($familie->getAdres(), ENT_QUOTES, "UTF-8")?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
